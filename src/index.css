@@ -1,0 +1,89 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-dark: #0a0b0e;
+    --card-dark: #13141b;
+    --border-subtle: #27272a;
+  }
+
+body {
+    background-color: #0a0b0e;
+    color: #e4e4e7;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.railway-track-horizontal {
+    position: absolute;
+    height: 48px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.railway-rails-h {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-top: 3px solid #27272a;
+    border-bottom: 3px solid #27272a;
+    pointer-events: none;
+}
+
+.railway-sleepers-h {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #18181b 0px,
+        #18181b 8px,
+        transparent 8px,
+        transparent 24px
+        );
+        pointer-events: none;
+}
+
+.railway-track-vertical {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 38px;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    border-right: 2px solid rgba(255, 255, 255, 0.12);
+    background-image: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.08) 0px,
+        rgba(255, 255, 255, 0.08) 6px,
+        transparent 6px,
+        transparent 22px
+        );
+        pointer-events: none;
+}
+
+
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #121318;
+}
+::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+}
+
