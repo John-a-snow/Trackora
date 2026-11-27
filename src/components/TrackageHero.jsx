@@ -116,4 +116,15 @@ export default function TrackagoHero({
         <span className="text-zinc-500 tracking-wider">made by Arushv</span>
         <div className="flex items-center gap-1">
           {["H", "A", "C", "K", "R", "A", "I", "L"].map((c, i) => (
-            <div
+            <div>
+                key={i}
+                className="w-4 h-5 bg-[#14151a] border border-[#2d3039] rounded-sm flex items-center justify-center text-[10px] font-bold text-zinc-300"
+            >
+                {c}
+               </div>
+            ))}
+            </div>
+        </div>
+    </div>
+    );
+}
