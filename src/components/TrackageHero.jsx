@@ -50,4 +50,70 @@ export default function TrackagoHero({
 
         <div className="relative z-10 w-full max-w-3xl mx-auto my-auto flex flex-col items-center justify-center">
             <div className="relative w-full flex items-center justify-center  py-2">
-                
+              <div className="railway-rails-h" />
+              <div className="railway-sleepers-h" />
+
+              <div className="relative z-10 bg-[#0d0e12] px-3 sm:px-4 py-2 rounded-md border border-[#27272a] shadow-2xl flex items-center gap-1 sm:gap-1 sm:gap-1.5">
+                {flapLetters.map((char, index) => (
+                  <div key={index} className="split-flap-tile">
+                    <span>{char}</span>
+                </div>
+            ))}
+        </div>
+    </div>
+
+    <div 
+      onClick={onStartClick}
+      className="vintage-postcard cursor-pointer mt-3 mb-4 px-5 py-4 w-[270px] sm:w-[300px] transform -rotate-1 border border-stone-300 shadow-xl"
+    >
+      <span className="absolute -left-6 top-1/2 -translate-y-1/2 -rotate-90 text-[10px] font-mono text-zinc-400 tracking-widest uppercase">
+            Click me!
+        </span>
+
+        <div className="absolute top-2.5 right-2.5 w-7 h-7 bg-[#881337] text-[#fce73] border border-[#9f1239] rounded-sm flex flex-col items-center justify-center text-[7px] font-mono font-bold leading-none shadow-sm">
+            <span>5¢</span>
+            <span className="text-[6px]">IR</span>
+        </div>
+
+        <div className="pr-6 pt-0.5">
+            <p className="font-mono text-[11px] text-stone-500 tracking-wide">
+                @ we're exploring
+            </p>
+            <h3 className="font-serif italic text-2xl text-stone-900 font-normal my-0.5">
+                India...
+            </h3>
+            <div className="w-10 h-[1px] bg-stone-300 my-1.5" />
+            <p className="text-[10px] font-mono text-stone-600">
+                {currentTrain ? (
+                    <span># Get Details</span>
+                ) : (
+                    <span>7,300+ stations. Routes & schedules.</span>
+                )}
+            </p>
+        </div>
+    </div>
+
+    <div className="text-center max-w-lg mx-auto">
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif text-serif text-white tracking-wide font-normal mb-2 drop-shadow-md">
+            Journeu across India.
+        </h2>
+        <p className="text-sm sm:text-base font-serif text-zinc-200 tracking-wide font-normal mb-5 drop-shadow leading-relaxed">
+            Search any Train. Explore Routes, schedules & live map.
+        </p>
+
+        <div className="flex flex-col items-center">
+            <button
+                onClick={onStartClick}
+                className="minimal-btn py-2.5 sm:py-3 px-8 text-sm sm:text-base tracking-wider shadow-2xl font-medium"
+            >
+                Get Started
+            </button>
+        </div>
+    </div>
+</div>
+
+      <div className="relative z-10 w-full flex items-center justify-between text-[11px] text-zinc-500 font-mono py-2 border-t border-zinc-800/30 shrink-0">
+        <span className="text-zinc-500 tracking-wider">made by Arushv</span>
+        <div className="flex items-center gap-1">
+          {["H", "A", "C", "K", "R", "A", "I", "L"].map((c, i) => (
+            <div
