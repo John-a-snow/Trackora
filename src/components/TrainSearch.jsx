@@ -54,4 +54,109 @@ export default function TrainSearch({ onSelectTrain, onBackToHome, onOpenMapDire
             }
             setResults(matches);
         } else {
-            
+            const from = (fromOverride !== undefined ? fromOverride : fromQuery).trim().toLowerCase();
+            const to = (toOverride !== undefined ? toOverride : toQuery).trim().toLowerCase();
+            if (!from && !to) {
+                setResults([]);
+                setHasSearched(false);
+                return;
+            }
+            setHasSearched(true);
+            const matches = TRAINS.filter(t => {
+                const matchFrom = !from || t.from.toLowerCase().includes(from) || t.fromCode.toLowerCase().includes(from) || t.stops.some(s => s.name.toLowerCase().includes(from) || s.code.toLowerCase().includes(from));
+                const matchTo = !to || t.to.toLowerCase().includes(to) || t.toCode.toLowerCase().includes(to) || t.stops.some(s => s.name.toLowerCase().includes(to) || s.code.toLowerCase().includes(to));
+                return matchFrom && matchTo;
+            });
+            setResults(matches);
+        }
+    };
+
+    const handleTrainQueryChange = (val) => {
+        setTrainQuery(val);
+        if (!val.trim()) {
+            setResults([]);
+            setHasSearched(false);
+        } else {
+            performSearch(val, undefined, undefined);
+        }
+    };
+     
+    const handleKeyDown = (e) => {
+        if (e.key === 'Enter') performSearch();
+    };
+
+    return (
+        <div className="min-h-screen bg-[#08090c] text-zinc-100 px-4 py-6 flex flex-col justify-between">
+            <div className="w-full px-2 flex items-center justify-betweeen pb-4">
+                <div className="flex items-center gap-4">
+                    <button
+                        onClick={onBackToHome}
+                        className="text-xs font-mono text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                        >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Back to Home</span>
+                    </button>
+                    <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                        Trackago
+                    </span>
+                </div>
+
+                <span className="font-mono text-xs uppercase tracking-widest text-zinc-600 pr-2">
+                    Train Search
+                </span>
+              </div>
+
+              <div className="max-w 3xl w-full mx-auto my-auto text-center">
+                <h1 className="text-3xl sm:text-5xl font-serif text-white tracking-tight mb-3">
+                    Track any Train, Live.
+                </h1>
+                <p className="text-sm sm:text-base font-serif text-zinc-400 max-w-xl mx-auto mb-8 font-light">
+                    Search by number or by route to see times, delays, platforms and stops in real time.
+                </p>
+
+                <div className="inline-flex items-center p-1 rounded-full bg-[#14151a] border border-zinc-800 mb-6 shadow-lg">
+                    <button
+                        onClick={() => {
+                            setMode('number');
+                            setResults([]);
+                            setHasSearched(false);
+                        }}
+                        className={'px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all ${
+                            mode === 'number'
+                            ? 'bg-zinc-800 text-white shadow-md'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                    >
+                        # By number
+                       </button>
+
+                       <button
+                        onClick={() => {
+                            setMode('route');
+                            setResults([]);
+                            setHasSearched(false);
+                        }}
+                        className={`px-5 py-2 rounded-full text-xs sm:text-sm font-medium transition-all flex items-center gap-1.5 ${
+                            mode === 'route'
+                            ? 'bg-zinc-800 text-white shadow-md'
+                            : 'text-zinc-400 hover:text-zinc-200'
+                        }`}
+                    >
+                        <ArrowUpDown className="w-3 h-3 rotate-90" />
+                        <span>By route</span>
+                    </button>
+                </div>
+
+                <div className="w-full max-w-2xl mx-auto">
+                    {mode === 'number' ? (
+                        <div className="flex flex-col sm:flex-row items-center gap-3">
+                          <div className="relative flex-1 w-full bg-[#121318] border border-zinc-700/80 rounded-xl px-4 py-3 text-left focus-within:border-zinc-400 transition-colors shadow-lg">
+                            <div className="flex items-center gap-2">
+                                <Search className="w-4 h-4 text-zinc-500 shrink-0" />
+                                <input
+                                    type="text"
+                                    value={trainQuery}
+                                    onChange={(e) => handleTrainQueryChange(e.target.value)}
+                                    onKeyDown={handleKeyDown}
+                                    placeholder="Search train no. or station (e.g. 12951, Rajdhani, Delhi, Mumbai)"
+                                    className='w-full bg-transparent text'
