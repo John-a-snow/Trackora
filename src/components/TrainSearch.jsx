@@ -159,4 +159,36 @@ export default function TrainSearch({ onSelectTrain, onBackToHome, onOpenMapDire
                                     onChange={(e) => handleTrainQueryChange(e.target.value)}
                                     onKeyDown={handleKeyDown}
                                     placeholder="Search train no. or station (e.g. 12951, Rajdhani, Delhi, Mumbai)"
-                                    className='w-full bg-transparent text'
+                                    className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none font-medium"
+                                />
+                              </div>
+                            </div>
+
+                            <div className="relative w-full sm:w-auto">
+                             <div
+                                onClick={() => setIsDayOpen(!isDayOpen)}
+                                className="bg-[#121318] border border-zinc-700/80 hover:border-zinc-500 rounded-xl px-4 py-2 flex items-center justify-between sm:justify-start gap-3 shadow-lg cursor-pointer transition-colors text-left"
+                            >
+                                <Calendar className="w-4 h-4 text-amber-400 shrink-0" />
+                                <div className="font-mono pr-1">
+                                <div className="text-[11px] font-bold text-white">{currentSchedule.label}</div>
+                                <div className="text-[10px] text-zinc-400">{currentSchedule.date}</div>
+                            </div>
+                            <ChevronDown className="w-3.5 h-3.5 text-zinc-500" />
+                        </div>
+
+                        {isDayOpen && (
+                            <div className="absolute top-full mt-2 left-0 right-0 sm:w-48 bg-[#181a20] border border-zinc-700 rounded-xl shadow-2xl p-1.5 z-50 font-mono text-xs">
+                                {scheduleOptions.map(opt => (
+                                <div 
+                                key={opt.key}
+                                onClick={() => {
+                                    setSelectedDay(opt.key);
+                                    setIsDayOpen(false);
+                                }}
+                                className={`px-3 py-2 rounded-lg cursor-pointer flex items-center justify-between transition-colors ${
+                                    selectedDay === opt.key ? 'bg-amber-400 text-black font-bold' : 'hover:bg-zinc-800 text-zinc-300'
+                                }`}
+                                >
+                                    <span>{opt.label</span>
+                                </div>
