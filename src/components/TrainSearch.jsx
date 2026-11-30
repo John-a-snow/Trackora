@@ -191,4 +191,53 @@ export default function TrainSearch({ onSelectTrain, onBackToHome, onOpenMapDire
                                 }`}
                                 >
                                     <span>{opt.label</span>
-                                </div>
+                             <span className="text-[10px] opacity-80">{opt.date}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <button
+                onClick={() => performSearch()}
+                className="w-full sm:w-auto px-7 py-3 bg-[#181a20] hover:bg-amber-400 hover:text-black text-white border border-zinc-600 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 transition-all shadow-xl active:scale-95 shrink-0"
+              >
+                <span>Search</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="flex flex-col sm:flex-row items-center gap-3">
+                <div className="flex-1 w-full bg-[#121318] border border-zinc-700/80 rounded-xl px-4 py-3 text-left focus-within:border-zinc-400 transition-colors shadow-lg">
+                <input
+                    type="text"
+                    value={fromQuery}
+                    onChange={(e) => {
+                        setFromQuery(e.target.value);
+                        if(!e.target.value.trim() && !toQuery.trim()) {
+                            setResults([]);
+                            setHasSearched(false);
+                        } else {
+                            performSearch(undefined, e.target.value, undefined);
+                        }
+                    }}
+                    onKeyDown={handleKeyDown}
+                    placeholder="From (e.g. New Delhi, NDLS)'
+                    className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none font-medium"
+                      />
+              </div>
+
+              <div className="flex-1 w-full bg-[#121318] border border-zinc-700/80 rounded-xl px-4 py-3 text-left focus-within:border-zinc-400 transition-colors shadow-lg">
+                <input
+                  type="text"
+                  value={toQuery}
+                  onChange={(e) => {
+                    setToQuery(e.target.value);
+                    if (!e.target.value.trim() && !fromQuery.trim()) {
+                      setResults([]);
+                      setHasSearched(false);
+                    } else {
+                      performSearch(undefined, undefined, e.target.value);
+                    }
+                  }}
+                  
