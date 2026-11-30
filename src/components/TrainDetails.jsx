@@ -97,4 +97,28 @@ return (
                     </button>
                 </div>
 
-                <form onSubmit={handleSearch} className="flex-col sm:flex-row items-center gap-3 mb-8"></form>
+                <form onSubmit={handleSearch} className="flex flex-col sm:flex-row items-center gap-3 mb-8">
+                    <div className="relative flex-1 w-full bg-[#121318] border border-zinc-700/80 rounded-xl px-4 py-2.5 flex items-center gap-2 focus-within:border-amber-400/60 transition-colors shadow-lg">
+                        <span className="font-mono text-amber-400 font-bold">#</span>
+                        <input
+                            type="text"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                                placeholder="Train no. or name"
+                                className="w-full bg-transparent text-sm text-white placeholder-zinc-500 focus:outline-none font-medium"
+                            />
+                            {searchQuery && (
+                                <button
+                                    type="button"
+                                    onClick={() => setSearchQuery('')}
+                                    className="text-zinc-500 hover:text-white"
+                                >
+                                    <X className="w-3.5 h-3.5" />
+                                  </button>
+                                )}
+                               </div>
+
+                               <div className="relative w-full sm:w-auto">
+                                 <div 
+                                   onClick={() => setIsDayOpen(!isDayOpen)}
+                                   className=
