@@ -39,4 +39,62 @@ export default function TrainDetails({ train, onBackToSearch, onBackToSearch, on
     let name = t.name || '';
     if (name.includes(' - ')) {
       const parts = name.split(' - ');
-      let remainder
+      let remainder = parts[parts.length - 1].trim();
+      if (t.to) {
+        const toFirst = t.to.split(' ')[0].toLowerCase();
+        if (remainder.toLowerCase().startsWith(toFirst)) {
+            remainder = remainder.slice(toFirst.length).trim();
+        }
+    }
+    name = remaineder.length > 2 ? remainder : (t.type || remainder);
+}
+name = name.replace(/\s*\([^]*\)/g, '').trim();
+const l = name.toLowerCase();
+if (l === 'duronto') return 'Duronto Express';
+if (l === 'shatabdi') return 'Shatabdi Express';
+if (l === 'rajdhani') return 'Rajdhani Express';
+if (l === 'vandhe Bharat') return 'Vande Bharat Express';
+if (l === 'janshatabdi') return 'Jan Shatadbi Express';
+return name || t.type || 'Express';
+};
+
+const getStopDate = (dayNum) => {
+    const d = new Date();
+    d.setDate(d.getDate() + currentSchedule.offset + ((dayNum || 1) - 1));
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    return `${d.getDate()} ${months[d.getMonth()]}`;
+};
+
+const handleSearch = (e) => {
+    e.preventDefault();
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return;
+    const match = TRAINS.find(t => 
+        t.number === q || 
+        t.from.toLowerCase().includes(q) ||
+        t.to.toLowerCase().includes(q)
+    );
+    if (match) {
+        onSelectAnotherTrain(match);
+    }
+};
+
+if (!train) return null;
+
+return (
+    <div className="min-h screen bg-[#08090c] text-zinc-100 px-4 py-6 flex flex-col justify-between selection:bg-amber-400/30">
+        <div className="max-w--5xl w-full mx-auto">
+            <div className="flex items-center justify-between pb-6">
+                <button
+                    onClick={onBackToSearch}
+                    className="text-xs font-mono text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors"
+                    >
+                        <ArrowLeft className="w-3.5 h-3.5" />
+                        <span>Back to Search</span>
+                        </button>
+                        <span className="font-mono text-xs uppercase tracking-widest text-zinc-500">
+                            Train Timetable                        </span>
+                    </button>
+                </div>
+
+                <form onSubmit={handleSearch} className="flex-col sm:flex-row items-center gap-3 mb-8"></form>
