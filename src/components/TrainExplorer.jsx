@@ -67,4 +67,40 @@ export default function TrainExplorer({ initialTrain, onBackToSearch }) {
             )
         : TRAINS;
 
+    const allFeatures = visibleTrains.map(t => ({
+        type: 'Feature',
+        properties: { number: t.number, isSelected: selectedTrain?.number === t.number },
+        geometry: {
+            type: 'LineString',
+            coordinates: t.stops.map(s => [s.lng, s.lat])
+        }
+    }));
+
+    if (map.getLayer('all-rail-network')) map.removeLayer('all-rail-network');
+    if (map.getLayer('selected-rail-line')) map.removeLayer('selected-rail-line');
+    if (map.getSource('rail-network-source')) map.removeSource('rail-network-source');
+
+    map.addSource('rail-network-source', {
+      type: 'geojson',
+      data: { type: 'FeatureCollection', features: allFeatures }
+    });
+
+    map.addLayer({
+      id: 'all-rail-network',
+      type: 'line',
+      source: 'rail-network-source',
+      layout: { 'line-join': 'round', 'line-cap': 'round' },
+      paint: {
+        'line-color': '#3f3f46',
+        'line-width': 1.8,
+        'line-opacity': 0.7
+      }
+    });
+
+    if (selectedTrain) {
+      const selectedCoords = selectedTrain.stops.map(s => [s.lng, s.lat]);
+      const selGeojson = {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: selectedCoords }
+      };
         
