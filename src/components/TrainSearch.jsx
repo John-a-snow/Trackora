@@ -106,10 +106,10 @@ export default function TrainSearch({ onSelectTrain, onBackToHome, onOpenMapDire
 
       <div className="max-w-3xl w-full mx-auto my-auto text-center">
         <h1 className="text-3xl sm:text-5xl font-serif text-white tracking-tight mb-3">
-          Track any train, live.
+          Track any train in India.
         </h1>
         <p className="text-sm sm:text-base font-serif text-zinc-400 max-w-xl mx-auto mb-8 font-light">
-          Search by number or by route to see times, delays, platforms and stops in real time.
+          Search by number or by route to see live updates, route information, platforms and stops.
         </p>
 
         <div className="inline-flex items-center p-1 rounded-full bg-[#14151a] border border-zinc-800 mb-6 shadow-lg">
@@ -125,7 +125,7 @@ export default function TrainSearch({ onSelectTrain, onBackToHome, onOpenMapDire
                 : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
-            # By number
+            By number
           </button>
 
           <button
