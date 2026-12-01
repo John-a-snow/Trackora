@@ -214,3 +214,109 @@ export default function TrainExplorer({ initialTrain, onBackToSearch }) {
               <span>Back</span>
             </button>
           </div>
+
+          <div className="relative flex items-center bg-[#181a20] border border-zinc-700 rounded-xl px-3 py-2 text-zinc-200 focus-within:border-zinc-400 transition-colors">
+            <Search className="w-4 h-4 text-zinc-500 mr-2 shrink-0" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Train, station or destination"
+              className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none"
+            />
+            {searchQuery && (
+              <button onClick={() => setSearchQuery('')} className="text-zinc-500 hover:text-white">
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30 flex items-center bg-[#121318]/95 backdrop-blur-md border border-zinc-700/80 rounded-full px-5 py-1.5 shadow-2xl">
+        <button
+          onClick={resetAllIndia}
+          className="text-xs font-sans text-white font-semibold tracking-wide hover:text-zinc-300 transition-colors"
+        >
+          Live Map
+        </button>
+      </div>
+
+      {selectedTrain && (
+        <div className="absolute bottom-5 right-4 z-40 w-full max-w-sm sm:max-w-md animate-fadeIn">
+          <div className="bg-[#121318]/95 backdrop-blur-md border border-zinc-700 rounded-2xl p-4 shadow-2xl text-left text-zinc-200">
+            <div className="flex items-start justify-between pb-3 border-b border-zinc-800">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <span className="font-mono font-semibold text-xs bg-zinc-800 text-zinc-300 border border-zinc-700/80 px-2 py-0.5 rounded">
+                    #{selectedTrain.number}
+                  </span>
+                  <span className="text-[10px] font-mono text-zinc-400 px-1.5 py-0.5 rounded bg-zinc-900 border border-zinc-800">
+                    {selectedTrain.type}
+                  </span>
+                </div>
+                <h3 className="font-serif text-base text-white font-medium">
+                  {selectedTrain.name}
+                </h3>
+              </div>
+              <button
+                onClick={() => setSelectedTrain(null)}
+                className="text-zinc-500 hover:text-white p-1 rounded"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="py-2.5 text-xs font-mono space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-zinc-500">Route:</span>
+                <span className="text-zinc-200 font-medium">{selectedTrain.from} ({selectedTrain.fromCode}) ➔ {selectedTrain.to} ({selectedTrain.toCode})</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-zinc-500">Duration / Distance:</span>
+                <span className="text-zinc-300">{selectedTrain.duration} • {selectedTrain.distance}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-zinc-500">Runs On:</span>
+                <span className="text-amber-400 font-medium">{selectedTrain.runsOn}</span>
+              </div>
+            </div>
+
+            <div className="mt-2 pt-2 border-t border-zinc-800">
+              <div className="text-[10px] font-mono uppercase text-zinc-500 mb-1.5 font-bold">
+                Platforms ({selectedTrain.stops.length} Stops)
+              </div>
+              <div className="max-h-36 overflow-y-auto divide-y divide-zinc-800/40 pr-1">
+                {selectedTrain.stops.map((stop) => (
+                  <div
+                    key={stop.code}
+                    onClick={() => {
+                      setSelectedStation(stop);
+                      if (mapRef.current) {
+                        mapRef.current.easeTo({ center: [stop.lng, stop.lat], zoom: 7.5, duration: 600 });
+                      }
+                    }}
+                    className={`py-1.5 px-2 flex items-center justify-between text-[11px] font-mono rounded cursor-pointer transition-colors ${
+                      selectedStation?.code === stop.code ? 'bg-zinc-800 text-white' : 'hover:bg-zinc-800/50 text-zinc-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2">
+                      <span className="text-zinc-200 font-semibold">{stop.code}</span>
+                      <span className="text-zinc-400 truncate max-w-[130px]">{stop.name}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-zinc-400">{stop.arr}</span>
+                      <span className="text-zinc-600">/</span>
+                      <span className="text-zinc-100 font-medium">{stop.dep}</span>
+                      <span className="bg-[#181a20] border border-zinc-700/60 text-zinc-400 px-1 rounded text-[9px]">P{stop.plat}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
