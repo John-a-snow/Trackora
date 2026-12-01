@@ -187,3 +187,30 @@ export default function TrainExplorer({ initialTrain, onBackToSearch }) {
       }
     });
   };
+
+  const resetAllIndia = () => {
+    setSelectedTrain(null);
+    setSelectedStation(null);
+    if (mapRef.current) {
+      mapRef.current.easeTo({ center: [79.2, 22.0], zoom: 4.8, duration: 800 });
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 w-full h-full bg-[#08090c] text-zinc-100 overflow-hidden select-none">
+      <div ref={mapContainer} className="absolute inset-0 w-full h-full" />
+
+      <div className="absolute top-4 left-4 z-30 w-full max-w-xs sm:max-w-sm">
+        <div className="bg-[#121318]/95 backdrop-blur-md border border-zinc-700/80 rounded-2xl shadow-2xl p-3 text-left">
+          <div className="flex items-center justify-between mb-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-bold">
+              Search the map
+            </span>
+            <button
+              onClick={onBackToSearch}
+              className="text-xs font-mono text-zinc-400 hover:text-white flex items-center gap-1 transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back</span>
+            </button>
+          </div>
