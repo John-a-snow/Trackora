@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/images/hackrail.png" alt="HackRail" width="800">
+  <img src="public/images/hackrail.png" alt="HackRail" width="320">
 </p>
 
 <h1 align="center>TRACKORA</h1>
@@ -122,6 +122,11 @@ The application will be available at:
 ```
 http://localhost:3000
 ```
+
+# About Dataset
+
+The dataset Used in this project is locally stored in the trains.js file for displaying the live information. It is not connected to any railway tracking service.
+So i have just used the dataset directly for third party information site
 
 # Built By 
 
